@@ -199,20 +199,24 @@ def clamp_beam_corners(clearance=0.0):
 
 # Heddle blocks: separate blocks on the outside of the side panels. The ears at the top of the
 # heddle rest in them. Two heddles fit (heddle 1 front, heddle 2 back); with one heddle use heddle 1.
-# The block is symmetric. Front to back: down 1, neutral 1, up 1, up 2, neutral 2, down 2.
-# Down: the threads in the holes pull the heddle up; so after setting the ear down in the entry you
-# slide it outwards (heddle 1 forward, heddle 2 back) under the lip at the end of the block.
-# Up: the warp pushes the heddle down into the notch. Heddle 1 is always in front of heddle 2.
+# The block is a base plate (bolted to the side panel) with a narrow column on it. Each heddle has
+# one slot against the column, so it stays at the same place (front to back) in every position:
+# down, neutral and up are stacked. Two hooks stick out from the column, to the front for heddle 1
+# and to the back for heddle 2 (symmetric):
+#   down:    the threads in the holes pull the ear up into a notch in the underside of the lower
+#            hook; put the ear in from below, past the downward tip of the hook.
+#   neutral: on the lower hook, between its tip and the column, under the upper hook.
+#   up:      on top of the upper hook, between its tip and the column; the warp pushes it down.
 HEDDLE_T = 2 * T + T_ACRYLIC    # thickness of the heddle (and so of the ears)
-NOTCH_W = HEDDLE_T + 1.0        # notch width = heddle thickness + 1 mm
-UP_W = 2 * HEDDLE_T + 1.0       # up notch in the middle: up 1 and up 2 side by side
-HEDDLE_STROKE = 28.0            # heddle moves 28 mm up / down from neutral
-BLOCK_X = 230.0                 # front of the heddle block
+NOTCH_W = HEDDLE_T + 1.0        # slot width = heddle thickness + 1 mm
+HEDDLE_STROKE = 43.0            # heddle moves 43 mm up / down from neutral
 BLOCK_Y = 40.0                  # bottom of the heddle block (overlaps the side panel to bolt it on)
 PANEL_TOP = 110.0               # top of the side panel between breast beam and warp roller
-POST_W = 10.0                   # width of the post at each end that carries the lip
-WALL_W = 6.0                    # width of the walls between the notches
-LIP_T = 10.0                    # thickness of the lip
+BASE_TOP = PANEL_TOP            # top of the base plate of the heddle block
+WALL_W = 6.0                    # width of the tips of the hooks
+TIP_H = 10.0                    # height of the tips of the hooks (depth of the notches)
+X_SLOT1 = 279.0                 # front of the slot of heddle 1
+X_MID = 316.5                   # centre of the column; the slot of heddle 2 is mirrored around it
 
 
 def ear_bottom(stroke):
@@ -221,49 +225,48 @@ def ear_bottom(stroke):
 
 
 EAR_DOWN, EAR_NEUTRAL, EAR_UP = ear_bottom(-HEDDLE_STROKE), ear_bottom(0), ear_bottom(HEDDLE_STROKE)
-LIP_BOTTOM = EAR_DOWN + EAR_H + 1      # underside of the lip
-LIP_TOP = LIP_BOTTOM + LIP_T           # top of the lip (and of the posts)
-WALL_TOP = EAR_NEUTRAL + 10            # top of the wall between down entry and neutral
-UP_TOP = EAR_UP + 10                   # top of the walls around the up notch
-
-# front half; the back half is its mirror image
-X_LIP_END = BLOCK_X + POST_W + NOTCH_W + 1   # end of the lip = start of the entry of down 1
-X_DOWN1 = X_LIP_END                          # entry down 1
-X_NEUTRAL1 = X_DOWN1 + NOTCH_W + WALL_W      # neutral 1 notch
-X_UP = X_NEUTRAL1 + NOTCH_W + WALL_W         # up notch (both heddles)
-BLOCK_X1 = X_UP + UP_W + (X_UP - BLOCK_X)    # back of the heddle block
+DOWN_NOTCH_TOP = EAR_DOWN + EAR_H + 1          # top of the notch in the underside of the lower hook
+DOWN_TIP_BOTTOM = DOWN_NOTCH_TOP - TIP_H       # bottom of the downward tip of the lower hook
+LOW_TIP_TOP = EAR_NEUTRAL + TIP_H              # top of the tip of the lower hook
+UP_HOOK_BOTTOM = LOW_TIP_TOP + EAR_H + 1       # the ear just passes over the tip of the lower hook
+UP_TOP = EAR_UP + TIP_H                        # top of the tip of the upper hook and of the column
+assert EAR_UP - UP_HOOK_BOTTOM >= 8, "upper hook too thin: increase HEDDLE_STROKE or reduce TIP_H"
+assert DOWN_TIP_BOTTOM - EAR_H - 1 > BASE_TOP, "no room to put the ear in under the lower hook"
 
 
 def mirror_x(x):
-    return BLOCK_X + BLOCK_X1 - x
+    return 2 * X_MID - x
 
 
-X_DOWN2 = mirror_x(X_DOWN1 + NOTCH_W)        # entry down 2
-X_NEUTRAL2 = mirror_x(X_NEUTRAL1 + NOTCH_W)  # neutral 2 notch
-# centre (x) and bottom of the ear per position, for the renders
-POSITIONS = {
-    "down 1": (BLOCK_X + POST_W + (NOTCH_W + 1) / 2, EAR_DOWN),
-    "neutral 1": (X_NEUTRAL1 + NOTCH_W / 2, EAR_NEUTRAL),
-    "up 1": (X_UP + HEDDLE_T / 2, EAR_UP),
-    "up 2": (X_UP + UP_W - HEDDLE_T / 2, EAR_UP),
-    "neutral 2": (X_NEUTRAL2 + NOTCH_W / 2, EAR_NEUTRAL),
-    "down 2": (mirror_x(BLOCK_X + POST_W + (NOTCH_W + 1) / 2), EAR_DOWN),
-}
+X_HOOK1 = X_SLOT1 - WALL_W                   # outer face of the tips of the hooks
+X_CORE1 = X_SLOT1 + NOTCH_W                  # front of the column that carries the hooks
 # fixed positions: these holes have already been drilled in the side panels
 BLOCK_HOLES = [(240.0, 55.0), (330.0, 55.0), (285.0, 95.0)]
+BLOCK_X = min(x for x, _ in BLOCK_HOLES) - 10                  # front of the base plate
+BASE_X1 = max(max(x for x, _ in BLOCK_HOLES), mirror_x(X_CORE1)) + 15   # back of the base plate
+BLOCK_X1 = max(BASE_X1, mirror_x(X_HOOK1))                     # back of the block
+
+# centre (x) and bottom of the ear per position, for the renders
+POSITIONS = {}
+for _nr, _x in ((1, X_SLOT1 + NOTCH_W / 2), (2, mirror_x(X_SLOT1 + NOTCH_W / 2))):
+    for _pos, _b in (("down", EAR_DOWN), ("neutral", EAR_NEUTRAL), ("up", EAR_UP)):
+        POSITIONS[f"{_pos} {_nr}"] = (_x, _b)
 
 
 def heddle_block_outline():
-    """Symmetric heddle block with rounded outer corners; the inside corners of the notches stay sharp."""
-    front = [(BLOCK_X, LIP_TOP), (X_LIP_END, LIP_TOP), (X_LIP_END, LIP_BOTTOM),        # post + lip
-             (BLOCK_X + POST_W, LIP_BOTTOM), (BLOCK_X + POST_W, EAR_DOWN),               # down 1
-             (X_DOWN1 + NOTCH_W, EAR_DOWN), (X_DOWN1 + NOTCH_W, WALL_TOP),               # entry down 1
-             (X_NEUTRAL1, WALL_TOP), (X_NEUTRAL1, EAR_NEUTRAL),
-             (X_NEUTRAL1 + NOTCH_W, EAR_NEUTRAL), (X_NEUTRAL1 + NOTCH_W, UP_TOP),        # neutral 1
-             (X_UP, UP_TOP), (X_UP, EAR_UP)]                                             # up
-    back = [(mirror_x(x), y) for x, y in reversed(front)]
-    top = front + back                       # from front to back
-    return rounded([(BLOCK_X, BLOCK_Y), (BLOCK_X1, BLOCK_Y), *reversed(top)], convex=3)
+    """Heddle block with rounded outer corners and fillets where the column meets the base; the
+    inside corners of the notches stay sharp."""
+    hooks = [(X_CORE1, DOWN_NOTCH_TOP), (X_SLOT1, DOWN_NOTCH_TOP),               # down notch
+             (X_SLOT1, DOWN_TIP_BOTTOM), (X_HOOK1, DOWN_TIP_BOTTOM),             # lower hook
+             (X_HOOK1, LOW_TIP_TOP), (X_SLOT1, LOW_TIP_TOP), (X_SLOT1, EAR_NEUTRAL),
+             (X_CORE1, EAR_NEUTRAL), (X_CORE1, UP_HOOK_BOTTOM),                  # neutral
+             (X_HOOK1, UP_HOOK_BOTTOM), (X_HOOK1, UP_TOP),                       # upper hook
+             (X_SLOT1, UP_TOP), (X_SLOT1, EAR_UP),
+             (X_CORE1, EAR_UP), (X_CORE1, UP_TOP)]                               # up
+    top = ([(BLOCK_X, BASE_TOP), (X_CORE1, BASE_TOP, 8)] + hooks                 # front to back
+           + [(mirror_x(x), y) for x, y in reversed(hooks)]
+           + [(mirror_x(X_CORE1), BASE_TOP, 8), (BASE_X1, BASE_TOP)])
+    return rounded([(BLOCK_X, BLOCK_Y), (BASE_X1, BLOCK_Y), *reversed(top)], convex=3)
 
 
 def clamp_beam_centers():
@@ -318,16 +321,13 @@ def heddle_block(svg, ox, oy, name):
     o.poly(heddle_block_outline())
     for c in BLOCK_HOLES:
         o.circle(*c, M5_HOLE)
-    for n in ("down 1", "neutral 1", "down 2", "neutral 2"):
-        x, b = POSITIONS[n]
-        o.label(x + 2, b - 30, n, 4)
-    o.label(X_UP + UP_W / 2 + 2, EAR_UP - 30, "up", 4)
-    o.label(BLOCK_X + 30, BLOCK_Y + 8, name, 4)
+    o.label(BLOCK_X + 32, BLOCK_Y + 8, name, 4)
+    o.label(BLOCK_X + 6, BASE_TOP - 18, "front", 4)
 
 
 def sheet_heddle_blocks():
     s = Svg(f"sheet5_heddle_blocks_shuttles_{T:g}mm.svg")
-    height = EAR_UP + 10 - BLOCK_Y        # on the sheet: the width of a block
+    height = UP_TOP - BLOCK_Y             # on the sheet: the width of a block
     length = BLOCK_X1 - BLOCK_X           # on the sheet: the height of a block
     gap = 6.0
     for i in range(4):
