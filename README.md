@@ -9,6 +9,8 @@ A table loom with a rigid heddle that you build yourself with a laser cutter (60
   without making a new heddle.
 - Size: about 580 × 500 × 255 mm (l × w × h), without knobs
 
+![Warping: flat on the table, clamped at the front clamp beam](loom_warping.png)
+
 ## Files
 
 | File | What | Material |
@@ -194,8 +196,6 @@ your own machines are not included.
 ![Side view with table notch](loom_side.png)
 
 ![Bottom view: front on the left, right side panel with ratchet wheels at the top](loom_bottom.png)
-
-![Warping: flat on the table, clamped at the front clamp beam](loom_warping.png)
 
 ![The heddle exploded: front heddle frame, Lojan segments, middle layer and back heddle frame with M3 bolts](heddle_exploded.png)
 
