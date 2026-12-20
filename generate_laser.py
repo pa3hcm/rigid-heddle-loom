@@ -15,7 +15,7 @@ KERF = 0.15         # laser beam width in 6 mm plywood; holes and slots are comp
 KERF_ACRYLIC = 0.30 # laser beam width in 3 mm acrylic (measured on a test strip)
 DENTS_PER_10CM = 30
 # Lojan heddle segments: top rail + reed + bottom rail; the rails sit in a groove of the heddle
-SEG_W = 20.0        # width of one segment
+SEG_W = 20.2        # width of one segment (measured: a bit more than the nominal 20 mm)
 SEG_N = 20          # number of segments side by side
 SEG_H = 100.0       # total height of a segment
 SEG_RAIL_H = 5.0    # height of top and bottom rail (= depth in the groove)
@@ -40,7 +40,7 @@ MARGIN = 10.0
 
 # derived dimensions
 SIDE_L = 580.0                 # length of a side panel
-INNER_W = WEAVING_WIDTH + 40   # inside width between the side panels
+INNER_W = 440.0                # inside width between the side panels (built; fixed)
 SIDE_T = 2 * T                 # side panel = 2 layers
 BEAM_L = INNER_W + 2 * T       # clamp beams and breast/back beam sit one layer (T) deep in the inner panel
 BLOCK_T = 2 * T                # heddle block = 2 layers, on the outside of the side panel

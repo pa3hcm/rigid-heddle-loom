@@ -68,7 +68,7 @@ python3 generate_laser.py && (cd print && python3 generate_stl.py) && for v in "
 | Wat | Aantal |
 |---|---|
 | Berken multiplex 6 mm, 600 × 400 mm | 5 platen |
-| Lojan hevelrietsegmenten 30/10, 20 mm breed (los te koop in 10/10 t/m 60/10) | 20 stuks |
+| Lojan hevelrietsegmenten 30/10, nominaal 20 mm / gemeten 20,2 mm breed (los te koop in 10/10 t/m 60/10) | 20 stuks |
 | Acrylaat 3 mm (middenlaag kam), minimaal 500 × 150 mm | 1 stuk |
 | Beuken rondhout Ø 22 mm (gemeten 21,7 mm): 2 × 540 mm (rollen) en 2 × 452 mm (borst- en rugboom); 2 stokken van 1 m volstaan | 2 m |
 | Houtschroeven 5 × 50 mm (kopse kant borst- en rugboom) | 4 |
@@ -137,10 +137,10 @@ eigen machines zijn niet meegerekend.
   kunnen doordraaien. Een borgschroefje in elke naaf houdt ze op hun plek.
 - **Kam**: 20 losse hevelrietsegmenten van **Lojan** (los verkrijgbaar in 10/10 t/m 60/10),
   vastgeklemd tussen drie lagen: kamframe voor (6 mm), middenlaag (3 mm acrylaat) en kamframe
-  achter (6 mm), samen 15 mm dik. Een segment is 20 mm breed en 100 mm hoog: een boven- en
+  achter (6 mm), samen 15 mm dik. Een segment is nominaal 20 mm breed (gemeten 20,2 mm, `SEG_W`) en 100 mm hoog: een boven- en
   onderrand van 5 mm hoog en 3 mm dik, met daartussen het riet van 90 mm hoog en 5 mm dik.
-  - De **middenlaag** heeft een opening van 400,5 × 100,5 mm waarin de rij segmenten precies past.
-  - De **kamframes** hebben een kleiner venster (402,5 × 91 mm). Het riet steekt erdoorheen, maar
+  - De **middenlaag** heeft een opening van 404,5 × 100,5 mm waarin de rij segmenten precies past.
+  - De **kamframes** hebben een kleiner venster (406,5 × 91 mm). Het riet steekt erdoorheen, maar
     de randen niet: die zitten tussen de twee frames, in de groef die de middenlaag vormt.
   - Zo hoef je de segmenten niet in een groef te schuiven: je legt ze op het achterframe en bout
     het voorframe erop. Een andere fijnheid? Draai de bouten los en wissel de segmenten.
@@ -313,7 +313,9 @@ De STL's in `print/` zijn printklaar. Print van deze onderdelen 2 stuks (één p
   licht met 180–240 korrel, dan voelt het multiplex prettig aan.
 - Een andere fijnheid: koop andere Lojan-segmenten; zet `DENTS_PER_10CM` alleen voor de
   afbeeldingen op de nieuwe waarde. Een andere weefbreedte: pas `SEG_N` aan (weefbreedte =
-  `SEG_N` × 20 mm). Let op: boven ca. 480 mm weefbreedte past de kam (met oren) niet meer op het bed.
+  `SEG_N` × `SEG_W`). Let op: `INNER_W` staat vast op 440 mm omdat de zijpanelen al gebouwd zijn;
+  een bredere kam vraagt ook een grotere `INNER_W`, en boven ca. 480 mm weefbreedte past de kam
+  (met oren) niet meer op het bed.
 
 ## Licentie
 
