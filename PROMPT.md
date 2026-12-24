@@ -43,7 +43,8 @@ anything.
 
 ### Starting points
 
-- Weaving width 40 cm; inside width between the side panels `INNER_W` = 440 mm.
+- Weaving width 40 cm; inside width between the side panels `INNER_W` = 440 mm (fixed
+  value, no longer derived from the weaving width).
 - Material: birch plywood 6 mm (`T` = 6.0, `KERF` = 0.15, measured), acrylic 3 mm
   (`T_ACRYLIC` = 3.0, `KERF_ACRYLIC` = 0.30, measured). All parts fit on 600 × 400 mm.
 - Only **M3** and **M5** bolt sizes.
@@ -82,10 +83,10 @@ Side-panel coordinates: x from front (0) to back (580), y up from the bottom edg
   from neutral. On sheet 5 the blocks are rotated a quarter turn.
 - **Heddle**: 500 × 150 mm (`HEDDLE_L`, `HEDDLE_H`), body 438 wide between the side panels, with
   an ear (`EAR_H` = 16) at the top on each side that rests in the heddle blocks. Build-up (15 mm
-  thick): front heddle frame (6 mm plywood, window 402.5 × 91) + middle layer (3 mm acrylic,
-  opening 400.5 × 100.5 = the groove) + back heddle frame (6 mm), bolted with 20 × M3 × 20.
+  thick): front heddle frame (6 mm plywood, window 406.5 × 91) + middle layer (3 mm acrylic,
+  opening 404.5 × 100.5 = the groove) + back heddle frame (6 mm), bolted with 20 × M3 × 20.
   The reed consists of **20 Lojan heddle segments 30/10** (€ 0.90 each incl. VAT; Lojan sells them
-  separately in 10/10 to 60/10). One segment: 20 mm wide, 100 mm high; top and bottom rail
+  separately in 10/10 to 60/10). One segment: 20 mm wide nominally, measured 20.2 mm (`SEG_W` = 20.2), 100 mm high; top and bottom rail
   5 mm high × 3 mm thick; reed 90 mm high × 5 mm thick. The rails are clamped between the frames in
   the opening of the middle layer; the reed passes through the windows. There is a test piece for
   3 segments. (Earlier the reed was laser-cut acrylic; that warped during cutting and was dropped.)

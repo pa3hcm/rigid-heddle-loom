@@ -9,6 +9,8 @@ A table loom with a rigid heddle that you build yourself with a laser cutter (60
   without making a new heddle.
 - Size: about 580 × 500 × 255 mm (l × w × h), without knobs
 
+![Warping: flat on the table, clamped at the front clamp beam](loom_warping.png)
+
 ## Files
 
 | File | What | Material |
@@ -67,7 +69,7 @@ python3 generate_laser.py && (cd print && python3 generate_stl.py) && for v in "
 | What | Quantity |
 |---|---|
 | Birch plywood 6 mm, 600 × 400 mm | 5 sheets |
-| Lojan heddle segments 30/10, 20 mm wide (sold separately in 10/10 to 60/10) | 20 pieces |
+| Lojan heddle segments 30/10, 20 mm nominal / 20.2 mm measured (sold separately in 10/10 to 60/10) | 20 pieces |
 | Acrylic 3 mm (heddle middle layer), at least 500 × 150 mm | 1 piece |
 | Beech dowel Ø 22 mm (measured 21.7 mm): 2 × 540 mm (rollers) and 2 × 452 mm (breast and back beam); 2 rods of 1 m are enough | 2 m |
 | Wood screws 5 × 50 mm (end grain of breast and back beam) | 4 |
@@ -136,10 +138,10 @@ your own machines are not included.
   slip. A locking screw in each hub keeps them in place.
 - **Heddle**: 20 separate **Lojan** heddle segments (sold separately in 10/10 to 60/10), clamped
   between three layers: front heddle frame (6 mm), middle layer (3 mm acrylic) and back heddle
-  frame (6 mm), 15 mm thick together. A segment is 20 mm wide and 100 mm high: a top and bottom
+  frame (6 mm), 15 mm thick together. A segment is 20 mm wide nominally (measured 20.2 mm, `SEG_W`) and 100 mm high: a top and bottom
   rail of 5 mm high and 3 mm thick, with the reed of 90 mm high and 5 mm thick in between.
-  - The **middle layer** has an opening of 400.5 × 100.5 mm that the row of segments fits exactly.
-  - The **heddle frames** have a smaller window (402.5 × 91 mm). The reed passes through it, but
+  - The **middle layer** has an opening of 404.5 × 100.5 mm that the row of segments fits exactly.
+  - The **heddle frames** have a smaller window (406.5 × 91 mm). The reed passes through it, but
     the rails don't: they sit between the two frames, in the groove formed by the middle layer.
   - So you don't have to slide the segments into a groove: you lay them on the back frame and
     bolt the front frame on top. A different sett? Undo the bolts and swap the segments.
@@ -194,8 +196,6 @@ your own machines are not included.
 ![Side view with table notch](loom_side.png)
 
 ![Bottom view: front on the left, right side panel with ratchet wheels at the top](loom_bottom.png)
-
-![Warping: flat on the table, clamped at the front clamp beam](loom_warping.png)
 
 ![The heddle exploded: front heddle frame, Lojan segments, middle layer and back heddle frame with M3 bolts](heddle_exploded.png)
 
@@ -314,8 +314,9 @@ once each.
   `side_panel_outline()` or with `convex=`/`concave=` in `rounded(...)`. Lightly sand all edges
   with 180–240 grit after cutting, so the plywood feels nice.
 - A different sett: buy other Lojan segments; set `DENTS_PER_10CM` to the new value only for the
-  images. A different weaving width: change `SEG_N` (weaving width = `SEG_N` × 20 mm). Note: above
-  about 480 mm weaving width the heddle (with ears) no longer fits on the bed.
+  images. A different weaving width: change `SEG_N` (weaving width = `SEG_N` × `SEG_W`). Note: `INNER_W`
+  is fixed at 440 mm because the side panels have been built; a wider heddle also needs a larger
+  `INNER_W`, and above about 480 mm weaving width the heddle (with ears) no longer fits on the bed.
 
 ## License
 
