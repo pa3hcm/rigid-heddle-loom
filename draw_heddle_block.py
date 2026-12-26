@@ -8,7 +8,7 @@ import generate_laser as g
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = 4.0                                        # pixels per mm
 X0, Y0 = g.BLOCK_X - 25, g.EAR_UP + 45         # top left of the view in panel coordinates
-W, H = int((g.BLOCK_X1 - X0 + 100) * S), int((Y0 - g.BLOCK_Y + 30) * S)
+W, H = int((g.BLOCK_X1 - X0 + 140) * S), int((Y0 - g.BLOCK_Y + 30) * S)
 EAR_T = g.HEDDLE_T                              # thickness of the ear
 HEDDLE1, HEDDLE2 = "#c96a3a", "#2f7f86"        # ear colour of heddle 1 and heddle 2
 
@@ -47,44 +47,43 @@ for x, y in g.BLOCK_HOLES:
     a, b = p(x, y)
     out.append(f'<circle cx="{a:.1f}" cy="{b:.1f}" r="{2.75 * S:.1f}" fill="#fff" stroke="#5b4630" stroke-width="2"/>')
 
-# down positions: entry (dashed) and locked under the lip, for heddle 1 and heddle 2
-for nr, x_down, colour in ((1, g.X_DOWN1, HEDDLE1), (2, g.X_DOWN2, HEDDLE2)):
+# per heddle: lower the ear beside the hooks, slide it in under the lower hook and let the warp pull
+# it up into the notch (dashed); the ear in down, neutral and up
+for nr, colour in ((1, HEDDLE1), (2, HEDDLE2)):
+    sgn = 1 if nr == 1 else -1                     # direction from the outside inwards
     xl, bl = g.POSITIONS[f"down {nr}"]
-    x_entry = x_down + g.NOTCH_W / 2
-    out.append(ear(x_entry, bl + 40, "none", 'stroke-dasharray="6,4"'))
-    out.append(ear(x_entry, bl, "none", 'stroke-dasharray="6,4"'))
-    a0, b0 = p(x_entry, bl + 38)
-    a1, b1 = p(x_entry, bl + g.EAR_H + 3)
-    out.append(f'<line x1="{a0:.1f}" y1="{b0:.1f}" x2="{a1:.1f}" y2="{b1:.1f}" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrow)"/>')
-    a0, b0 = p(x_entry + 3, bl - 5)
-    a1, b1 = p(xl + 2, bl - 5)
-    out.append(f'<line x1="{a0:.1f}" y1="{b0:.1f}" x2="{a1:.1f}" y2="{b1:.1f}" stroke="#c0392b" stroke-width="2.5" marker-end="url(#arrow)"/>')
+    low = g.DOWN_TIP_BOTTOM - g.EAR_H - 1          # bottom of the ear while it passes under the tip
+    x_out = xl - sgn * (g.NOTCH_W + g.WALL_W + 4)   # ear outside the hooks
+    out.append(ear(x_out, low + 45, "none", 'stroke-dasharray="6,4"'))
+    out.append(ear(x_out, low, "none", 'stroke-dasharray="6,4"'))
+    out.append(ear(xl, low, "none", 'stroke-dasharray="6,4"'))
+    for (xa, ya), (xb, yb), c, m in (((x_out, low + 43), (x_out, low + g.EAR_H + 3), "#c0392b", "arrow"),
+                                     ((x_out + sgn * 3, low - 5), (xl - sgn * 2, low - 5), "#c0392b", "arrow"),
+                                     ((xl, low + g.EAR_H - 4), (xl, bl + g.EAR_H + 24), "#2d6a8a", "arrowb")):
+        a0, b0 = p(xa, ya)
+        a1, b1 = p(xb, yb)
+        out.append(f'<line x1="{a0:.1f}" y1="{b0:.1f}" x2="{a1:.1f}" y2="{b1:.1f}" stroke="{c}" stroke-width="2.5" '
+                   f'marker-end="url(#{m})"/>')
     out.append(ear(xl, bl, colour))
-    out.append(text(x_down - 2, bl - 16, "1. in  2. slide out", 14, "#c0392b"))
-    # pull of the warp in the down position
-    a0, b0 = p(xl, bl + g.EAR_H - 4)
-    a1, b1 = p(xl, bl + g.EAR_H + 22)
-    out.append(f'<line x1="{a0:.1f}" y1="{b0:.1f}" x2="{a1:.1f}" y2="{b1:.1f}" stroke="#2d6a8a" stroke-width="2.5" '
-               f'marker-end="url(#arrowb)" opacity="0.8"/>')
-    x, b = g.POSITIONS[f"neutral {nr}"]
-    out.append(ear(x, b, colour, 'opacity="0.35"'))
-    x, b = g.POSITIONS[f"up {nr}"]
-    out.append(ear(x, b, colour, 'opacity="0.35"'))
-    out.append(text(x_down + 8, g.BLOCK_Y + 6, f"heddle {nr}", 18, colour, "middle"))
+    out.append(text((x_out + xl) / 2, low - 16, "1. down  2. in", 14, "#c0392b", "middle"))
+    for pos in ("neutral", "up"):
+        x, b = g.POSITIONS[f"{pos} {nr}"]
+        out.append(ear(x, b, colour, 'opacity="0.35"'))
+    out.append(text(xl, g.BLOCK_Y + 6, f"heddle {nr}", 18, colour, "middle"))
 
 # labels on the right
-lx = g.BLOCK_X1 + 12
-out.append(text(lx, g.EAR_UP + 4, "up: wide notch for one", 16))
-out.append(text(lx, g.EAR_UP - 2.5, "or both heddles", 16))
-out.append(text(lx, g.EAR_NEUTRAL + 4, "neutral: a notch of", 16))
-out.append(text(lx, g.EAR_NEUTRAL - 2.5, "its own per heddle", 16))
-out.append(text(lx, g.EAR_DOWN + 4, "down: ear under the lip,", 16, "#c0392b"))
-out.append(text(lx, g.EAR_DOWN - 2.5, "the lip holds the heddle down", 16, "#c0392b"))
+lx = g.BLOCK_X1 + 35
+out.append(text(lx, g.EAR_UP + 4, "up: on the upper hook", 16))
+out.append(text(lx, g.EAR_UP - 2.5, "(the warp pushes it down)", 16))
+out.append(text(lx, g.EAR_NEUTRAL + 4, "neutral: on the lower hook,", 16))
+out.append(text(lx, g.EAR_NEUTRAL - 2.5, "under the upper hook", 16))
+out.append(text(lx, g.EAR_DOWN + 4, "down: in the notch under the lower", 16, "#c0392b"))
+out.append(text(lx, g.EAR_DOWN - 2.5, "hook (the warp pulls it up)", 16, "#c0392b"))
 out.append(text(lx, g.EAR_DOWN - 9, "(blue arrow = pull of the warp)", 14, "#2d6a8a"))
 out.append(text(lx, g.BLOCK_Y + 30, "orange = heddle 1 (front)", 16, HEDDLE1))
 out.append(text(lx, g.BLOCK_Y + 23.5, "teal = heddle 2 (back)", 16, HEDDLE2))
 out.append(text(lx, g.BLOCK_Y + 17, "with one heddle: heddle 1 only", 16))
-out.append(text(X0 + 4, Y0 - 8, "Symmetric heddle block (side view, front on the left) with the ears of two heddles in all positions",
+out.append(text(X0 + 4, Y0 - 8, "Symmetric heddle block (side view, front on the left): each heddle stays in one slot, down, neutral and up stacked",
                 18, "#2d2a26"))
 
 svg = os.path.join(HERE, "heddle_block_positions.svg")
